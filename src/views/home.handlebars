@@ -1,0 +1,41 @@
+<h2>Catálogo de Servicios</h2>
+
+{{#if products.length}}
+  <table style="width:100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08);">
+    <thead>
+      <tr style="background: #8B1A1A; color: white;">
+        <th style="padding: 0.75rem 1rem; text-align: left;">ID</th>
+        <th style="padding: 0.75rem 1rem; text-align: left;">Título</th>
+        <th style="padding: 0.75rem 1rem; text-align: left;">Categoría</th>
+        <th style="padding: 0.75rem 1rem; text-align: right;">Precio</th>
+        <th style="padding: 0.75rem 1rem; text-align: right;">Stock</th>
+        <th style="padding: 0.75rem 1rem; text-align: center;">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each products}}
+        <tr style="border-bottom: 1px solid #eee;">
+          <td style="padding: 0.75rem 1rem; font-size: 0.75rem; color: #999;">{{this.id}}</td>
+          <td style="padding: 0.75rem 1rem; font-weight: 600;">{{this.title}}</td>
+          <td style="padding: 0.75rem 1rem;">{{this.category}}</td>
+          <td style="padding: 0.75rem 1rem; text-align: right;">${{this.price}}</td>
+          <td style="padding: 0.75rem 1rem; text-align: right;">{{this.stock}}</td>
+          <td style="padding: 0.75rem 1rem; text-align: center;">
+            {{#if this.status}}
+              <span style="color: green;">✓ Activo</span>
+            {{else}}
+              <span style="color: #999;">✗ Inactivo</span>
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p style="color: #666; margin-top: 1rem;">No hay productos cargados todavía.</p>
+{{/if}}
+
+<p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">
+  Esta vista muestra los productos al momento de cargar la página (sin websocket).
+  Para actualizaciones en tiempo real → <a href="/realtimeproducts" style="color: #8B1A1A;">Tiempo Real</a>
+</p>

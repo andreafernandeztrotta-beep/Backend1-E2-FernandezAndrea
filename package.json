@@ -1,0 +1,19 @@
+{
+  "name": "backend1-fernandezandrea",
+  "version": "2.0.0",
+  "description": "Akkü Studio Lab — Backend API | Entrega 2: Handlebars + WebSockets",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-handlebars": "^7.1.2",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
